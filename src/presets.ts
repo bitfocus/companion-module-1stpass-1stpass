@@ -76,5 +76,23 @@ export function UpdatePresets(self: ModuleInstance): void {
 		feedbacks: [],
 	}
 
+	// Two keys, not a toggle: a stray press on a toggle ends the take.
+	presets.record_start = {
+		type: 'button',
+		category: 'Record',
+		name: 'Record: Start',
+		style: { text: 'REC', size: '18', color: COLOR_WHITE, bgcolor: combineRgb(0xc0, 0x10, 0x10) },
+		steps: [{ down: [{ actionId: 'record_start', options: {} }], up: [] }],
+		feedbacks: [],
+	}
+	presets.record_stop = {
+		type: 'button',
+		category: 'Record',
+		name: 'Record: Stop',
+		style: { text: 'STOP\nREC', size: '14', color: COLOR_WHITE, bgcolor: COLOR_BLACK },
+		steps: [{ down: [{ actionId: 'record_stop', options: {} }], up: [] }],
+		feedbacks: [],
+	}
+
 	self.setPresetDefinitions(presets)
 }

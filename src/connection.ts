@@ -50,6 +50,11 @@ export interface ServerResponse {
 	 * end. Carried as a success precisely so it stays out of `last_error`. */
 	applied?: boolean
 	reason?: string
+	// Master record (record_start / record_stop)
+	/** False when it was already in the asked-for state — not an error. */
+	changed?: boolean
+	/** Something the press had to leave out, e.g. no media folder set. */
+	note?: string
 }
 
 export class ConnectionManager {
@@ -288,6 +293,22 @@ export class ConnectionManager {
 				this.self.log('info', `${what}${which} → ${response.value}`)
 			} else {
 				this.self.log('info', `${what}${which} sent`)
+			}
+			return
+		}
+
+		// Master record. Pressing START on a rolling show (or STOP on a stopped
+		// one) comes back `changed: false` and is only logged, for the same
+		// reason a skipped camera control is: it must not park in `last_error`.
+		if (response.command === 'record_start' || response.command === 'record_stop') {
+			const verb = response.command === 'record_start' ? 'Record started' : 'Record stopped'
+			if (response.changed === false) {
+				this.self.log('info', `${response.command} did nothing: ${response.reason ?? 'no reason given'}`)
+			} else {
+				this.self.log('info', `${verb}${response.timecode ? ` @ ${response.timecode}` : ''}`)
+			}
+			if (response.note) {
+				this.self.log('warn', response.note)
 			}
 			return
 		}

@@ -15,6 +15,8 @@ This module connects to [1stPass](https://1stpass.app), the live production cons
 - **Select Camera** — Set a camera (1–99) to standby (preview). Does nothing if that camera is already in standby, or if 1stPass has no camera with that number.
 - **Camera Cut** — Cut to the standby camera (promotes standby to program) and record to the timeline.
 - **Camera Fade** — Fade to the standby camera and record the transition using the event's configured fade duration.
+- **Record: Start** — The master RECORD in 1stPass: rolls every Slate, camera body, webcam and the reference mix switched on in its Master Record settings. Does nothing if already recording. With no media folder set it can't ask for one, so it rolls the rest and logs that the webcams and reference mix were left out.
+- **Record: Stop** — Stops everything the master RECORD started. Unlike the on-screen button it doesn't ask first (the key is the deliberate press), so keep it away from the cut keys. Separate from Start on purpose: a toggle pressed by mistake would end the take.
 
 ### Camera control
 
@@ -90,5 +92,6 @@ This makes the button work with tally lights that mirror a Stream Deck button's 
 
 - [1stPass](https://apps.apple.com/us/app/1stpass/id6760574473) app running on macOS, with the Companion relay enabled.
 - The camera control actions (focus, EV, ISO) need 1stPass 1.2.0 build 94 or newer, and a camera with a control source bound to it. Against an older build the app answers `unknown_command`, which does land in `last_error`.
+- Record: Start / Stop need 1stPass build 227 or newer. Against an older build the app answers `unknown_command`, which lands in `last_error`.
 - Quick Marker needs 1stPass 1.2 build 143 or newer. Against an older build the app answers `unknown_command`, which lands in `last_error`.
 - Tally feedback and the camera presets need 1stPass 1.2 or newer. Against an older build the camera buttons stay blank and the module logs a warning saying so; everything else still works.

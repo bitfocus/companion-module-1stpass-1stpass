@@ -320,6 +320,26 @@ export function UpdateActions(self: ModuleInstance): void {
 			},
 		},
 
+		record_start: {
+			name: 'Record: Start',
+			description:
+				'The master RECORD in 1stPass: rolls every Slate, camera body, webcam and the reference mix switched on in its settings. Does nothing if already recording.',
+			options: [],
+			callback: async () => {
+				self.connection.send({ command: 'record_start' })
+			},
+		},
+
+		record_stop: {
+			name: 'Record: Stop',
+			description:
+				'Stop everything the master RECORD started. Unlike the on-screen button it does not ask first — the key is the deliberate press — so keep it away from the cut keys.',
+			options: [],
+			callback: async () => {
+				self.connection.send({ command: 'record_stop' })
+			},
+		},
+
 		next_title: {
 			name: 'Next Title',
 			description: 'Record the next title in sequence at the current timecode',
